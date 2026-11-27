@@ -1,605 +1,1707 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#03654D">
-<title>Sales Associate Hiring </title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --garnet:#03654D;
-  --garnet-2:#058467;
-  --gold:#C9A24B;
-  --gold-soft:#E8D3A0;
-  --pearl:#F5F8F6;
-  --ink:#10231D;
-  --muted:#5B6F68;
-  --line:#DCE5E0;
-  --error:#B3261E;
-  --ok:#2E7D5B;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--pearl);color:var(--ink);line-height:1.55;font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#03654D" />
+    <title>Sales Associate Hiring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
-/* HERO */
-.hero{background:radial-gradient(120% 80% at 80% 0%,var(--garnet-2) 0%,var(--garnet) 60%);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 22px 56px;position:relative;overflow:hidden}
-.brand{font-family:"Cormorant Garamond",serif;font-size:1.35rem;letter-spacing:.04em;color:var(--gold-soft);font-weight:600}
-.hero h1{font-size:2.6rem;margin-top:34px;max-width:11ch}
-.hero p.lead{margin-top:14px;color:#DDF0E8;max-width:32ch;font-size:1.05rem}
-.gem{position:absolute;right:-34px;top:70px;width:170px;height:150px;opacity:.95;animation:glint 5s ease-in-out infinite}
-.gem svg{width:100%;height:100%;display:block}
-@keyframes glint{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
-.cta{display:inline-flex;align-items:center;justify-content:center;margin-top:26px;background:var(--gold);color:var(--garnet);font-weight:600;text-decoration:none;padding:15px 26px;border-radius:999px;min-height:50px;font-size:1rem}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.facts span{border:1px solid rgba(232,211,160,.45);color:var(--gold-soft);border-radius:999px;padding:6px 13px;font-size:.85rem}
+    <style>
+      :root {
+        --garnet: #03654d;
+        --garnet-2: #058467;
+        --gold: #c9a24b;
+        --gold-soft: #e8d3a0;
+        --pearl: #f5f8f6;
+        --ink: #10231d;
+        --muted: #5b6f68;
+        --line: #dce5e0;
+        --error: #b3261e;
+        --ok: #2e7d5b;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Hanken Grotesk", system-ui, sans-serif;
+        background: var(--pearl);
+        color: var(--ink);
+        line-height: 1.55;
+        font-size: 16px;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        line-height: 1.1;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
 
-/* PERKS */
-.perks{padding:34px 22px 8px;max-width:640px;margin:0 auto}
-.perks h2{font-size:1.9rem;color:var(--garnet)}
-.perks ul{list-style:none;margin-top:16px;display:grid;gap:14px}
-.perks li{display:flex;gap:14px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.perks li:last-child{border-bottom:0}
-.perks .dot{flex:none;width:34px;height:34px;border-radius:50%;background:var(--garnet);color:var(--gold-soft);display:grid;place-items:center}
-.perks .dot svg{width:18px;height:18px}
-.perks b{display:block;font-weight:600}
-.perks small{color:var(--muted);font-size:.93rem}
+      /* HERO */
+      .hero {
+        background: radial-gradient(
+          120% 80% at 80% 0%,
+          var(--garnet-2) 0%,
+          var(--garnet) 60%
+        );
+        color: #fff;
+        padding: calc(20px + env(safe-area-inset-top)) 22px 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .brand {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.35rem;
+        letter-spacing: 0.04em;
+        color: var(--gold-soft);
+        font-weight: 600;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+        margin-top: 34px;
+        max-width: 11ch;
+      }
+      .hero p.lead {
+        margin-top: 14px;
+        color: #ddf0e8;
+        max-width: 32ch;
+        font-size: 1.05rem;
+      }
+      .gem {
+        position: absolute;
+        right: -34px;
+        top: 70px;
+        width: 170px;
+        height: 150px;
+        opacity: 0.95;
+        animation: glint 5s ease-in-out infinite;
+      }
+      .gem svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      @keyframes glint {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.35);
+        }
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 26px;
+        background: var(--gold);
+        color: var(--garnet);
+        font-weight: 600;
+        text-decoration: none;
+        padding: 15px 26px;
+        border-radius: 999px;
+        min-height: 50px;
+        font-size: 1rem;
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+      .facts span {
+        border: 1px solid rgba(232, 211, 160, 0.45);
+        color: var(--gold-soft);
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 0.85rem;
+      }
 
-/* FORM */
-.wrap{padding:26px 16px 48px;max-width:640px;margin:0 auto}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 18px;box-shadow:0 18px 40px -26px rgba(3,101,77,.45)}
-.card>h2{font-size:2rem;color:var(--garnet)}
-.card>p.sub{color:var(--muted);margin-top:6px;font-size:.95rem}
-.progress{height:5px;background:var(--line);border-radius:9px;margin:18px 0 6px;overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--garnet));transition:width .35s ease}
-fieldset{border:0;margin-top:26px}
-legend{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;color:var(--garnet);margin-bottom:12px;padding:0}
-.field{margin-top:16px}
-label.q,.q{display:block;font-weight:600;font-size:.98rem;margin-bottom:8px}
-.hint{font-weight:400;color:var(--muted);font-size:.86rem}
-input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--pearl);border:1.5px solid var(--line);border-radius:14px;padding:14px;min-height:50px;transition:border-color .15s,background .15s;-webkit-appearance:none;appearance:none}
-textarea{min-height:120px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(201,162,75,.25)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips label{border:1.5px solid var(--line);background:var(--pearl);border-radius:999px;padding:11px 16px;font-size:.95rem;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;transition:all .15s;user-select:none}
-.chips input:checked+label{background:var(--garnet);border-color:var(--garnet);color:#fff}
-.chips input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
-.counter{text-align:right;font-size:.8rem;color:var(--muted);margin-top:4px}
+      /* PERKS */
+      .perks {
+        padding: 34px 22px 8px;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .perks h2 {
+        font-size: 1.9rem;
+        color: var(--garnet);
+      }
+      .perks ul {
+        list-style: none;
+        margin-top: 16px;
+        display: grid;
+        gap: 14px;
+      }
+      .perks li {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .perks li:last-child {
+        border-bottom: 0;
+      }
+      .perks .dot {
+        flex: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--garnet);
+        color: var(--gold-soft);
+        display: grid;
+        place-items: center;
+      }
+      .perks .dot svg {
+        width: 18px;
+        height: 18px;
+      }
+      .perks b {
+        display: block;
+        font-weight: 600;
+      }
+      .perks small {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
 
-/* UPLOAD */
-.drop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:2px dashed var(--gold);background:#FFFCF5;border-radius:18px;padding:26px 14px;cursor:pointer;transition:background .15s}
-.drop:hover,.drop.drag{background:#FBF1D8}
-.drop svg{width:34px;height:34px;color:var(--garnet)}
-.drop strong{color:var(--garnet)}
-.drop small{color:var(--muted)}
-.drop.has{border-style:solid;background:#F2F8F4;border-color:var(--ok)}
-.file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.file-input:focus-visible+.drop{outline:3px solid var(--gold);outline-offset:2px}
-.fname{word-break:break-all;font-weight:600}
+      /* FORM */
+      .wrap {
+        padding: 26px 16px 48px;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 24px 18px;
+        box-shadow: 0 18px 40px -26px rgba(3, 101, 77, 0.45);
+      }
+      .card > h2 {
+        font-size: 2rem;
+        color: var(--garnet);
+      }
+      .card > p.sub {
+        color: var(--muted);
+        margin-top: 6px;
+        font-size: 0.95rem;
+      }
+      .progress {
+        height: 5px;
+        background: var(--line);
+        border-radius: 9px;
+        margin: 18px 0 6px;
+        overflow: hidden;
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--gold), var(--garnet));
+        transition: width 0.35s ease;
+      }
+      fieldset {
+        border: 0;
+        margin-top: 26px;
+      }
+      legend {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--garnet);
+        margin-bottom: 12px;
+        padding: 0;
+      }
+      .field {
+        margin-top: 16px;
+      }
+      label.q,
+      .q {
+        display: block;
+        font-weight: 600;
+        font-size: 0.98rem;
+        margin-bottom: 8px;
+      }
+      .hint {
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"],
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 16px;
+        color: var(--ink);
+        background: var(--pearl);
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        min-height: 50px;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.25);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .chips input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .chips label {
+        border: 1.5px solid var(--line);
+        background: var(--pearl);
+        border-radius: 999px;
+        padding: 11px 16px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.15s;
+        user-select: none;
+      }
+      .chips input:checked + label {
+        background: var(--garnet);
+        border-color: var(--garnet);
+        color: #fff;
+      }
+      .chips input:focus-visible + label {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .counter {
+        text-align: right;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 4px;
+      }
 
-.err{display:none;color:var(--error);font-size:.86rem;margin-top:6px;font-weight:500}
-.invalid .err{display:block}
-.invalid input[type=text],.invalid input[type=tel],.invalid input[type=email],.invalid textarea{border-color:var(--error)}
-.invalid .drop{border-color:var(--error)}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+      /* UPLOAD */
+      .drop {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        border: 2px dashed var(--gold);
+        background: #fffcf5;
+        border-radius: 18px;
+        padding: 26px 14px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .drop:hover,
+      .drop.drag {
+        background: #fbf1d8;
+      }
+      .drop svg {
+        width: 34px;
+        height: 34px;
+        color: var(--garnet);
+      }
+      .drop strong {
+        color: var(--garnet);
+      }
+      .drop small {
+        color: var(--muted);
+      }
+      .drop.has {
+        border-style: solid;
+        background: #f2f8f4;
+        border-color: var(--ok);
+      }
+      .file-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        overflow: hidden;
+      }
+      .file-input:focus-visible + .drop {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .fname {
+        word-break: break-all;
+        font-weight: 600;
+      }
 
-.submit{width:100%;margin-top:28px;border:0;background:var(--garnet);color:#fff;font:inherit;font-weight:600;font-size:1.05rem;padding:17px;border-radius:999px;min-height:56px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s,background .15s}
-.submit:active{transform:scale(.98)}
-.submit:hover{background:var(--garnet-2)}
-.submit[disabled]{opacity:.75;cursor:wait}
-.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
-.loading .spin{display:block}
-@keyframes sp{to{transform:rotate(360deg)}}
-.formerr{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FDECEA;color:var(--error);font-size:.92rem;display:none}
-.note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:14px}
+      .err {
+        display: none;
+        color: var(--error);
+        font-size: 0.86rem;
+        margin-top: 6px;
+        font-weight: 500;
+      }
+      .invalid .err {
+        display: block;
+      }
+      .invalid input[type="text"],
+      .invalid input[type="tel"],
+      .invalid input[type="email"],
+      .invalid textarea {
+        border-color: var(--error);
+      }
+      .invalid .drop {
+        border-color: var(--error);
+      }
+      .hp {
+        position: absolute;
+        left: -9999px;
+        height: 0;
+        overflow: hidden;
+      }
 
-/* MCQ + highlight */
-.chips.stack{flex-direction:column;gap:8px}
-.chips.stack label{width:100%;border-radius:14px}
-.hl{background:#F6E3A8;color:var(--garnet);font-weight:700;padding:1px 7px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+      .submit {
+        width: 100%;
+        margin-top: 28px;
+        border: 0;
+        background: var(--garnet);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        font-size: 1.05rem;
+        padding: 17px;
+        border-radius: 999px;
+        min-height: 56px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition:
+          transform 0.1s,
+          background 0.15s;
+      }
+      .submit:active {
+        transform: scale(0.98);
+      }
+      .submit:hover {
+        background: var(--garnet-2);
+      }
+      .submit[disabled] {
+        opacity: 0.75;
+        cursor: wait;
+      }
+      .spin {
+        width: 18px;
+        height: 18px;
+        border: 2.5px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: sp 0.7s linear infinite;
+        display: none;
+      }
+      .loading .spin {
+        display: block;
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .formerr {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #fdecea;
+        color: var(--error);
+        font-size: 0.92rem;
+        display: none;
+      }
+      .note {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-top: 14px;
+      }
 
-/* CONFIRM CHECKBOX */
-textarea.short{min-height:92px}
-.ack{position:relative;display:flex;gap:14px;align-items:flex-start;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--pearl);cursor:pointer;font-size:.96rem;line-height:1.5}
-.ack input{position:absolute;opacity:0;width:1px;height:1px}
-.cbx{flex:none;width:26px;height:26px;border:2px solid var(--garnet);border-radius:8px;background:#fff;position:relative;margin-top:1px;transition:background .15s}
-.cbx::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .15s}
-.ack input:checked+.cbx{background:var(--garnet)}
-.ack input:checked+.cbx::after{transform:rotate(45deg) scale(1)}
-.ack input:focus-visible+.cbx{outline:3px solid var(--gold);outline-offset:2px}
-.ack:has(input:checked){border-color:var(--garnet);background:#F2F8F4}
-.invalid .ack{border-color:var(--error)}
+      /* MCQ + highlight */
+      .chips.stack {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .chips.stack label {
+        width: 100%;
+        border-radius: 14px;
+      }
+      .hl {
+        background: #f6e3a8;
+        color: var(--garnet);
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 6px;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
 
-/* VOICE */
-.vhint{color:var(--muted);font-size:.92rem;margin:-2px 0 12px}
-.script{background:var(--pearl);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:1.02rem;line-height:1.6}
-.script p+p{margin-top:8px}
-.script b{color:var(--garnet)}
-.voice{border:2px dashed var(--gold);background:#FFFCF5;border-radius:18px;padding:22px 14px;text-align:center}
-.voice[data-state=done]{border-style:solid;border-color:var(--ok);background:#F2F8F4}
-.vtime{font-variant-numeric:tabular-nums;font-weight:600;color:var(--garnet);font-size:1.5rem}
-.vtime small{font-size:.9rem;color:var(--muted);font-weight:500}
-.vbar{height:5px;background:var(--line);border-radius:9px;margin:12px auto 18px;overflow:hidden;max-width:320px}
-.vbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s linear}
-.mic,.redo{font:inherit;font-weight:600;border:0;border-radius:999px;min-height:54px;padding:0 26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.mic{background:var(--garnet);color:#fff;font-size:1.02rem}
-.mic svg{width:22px;height:22px}
-.voice[data-state=rec] .mic{background:var(--error)}
-.voice[data-state=rec] .mic svg{animation:pulse 1s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.25);opacity:.7}}
-.voice[data-state=done] .mic,.voice[data-state=done] .vbar{display:none}
-.voice audio{display:none;width:100%;margin-top:12px}
-.voice[data-state=done] audio{display:block}
-.redo{display:none;background:transparent;color:var(--garnet);border:1.5px solid var(--garnet);margin-top:14px;min-height:46px}
-.voice[data-state=done] .redo{display:inline-flex}
+      /* CONFIRM CHECKBOX */
+      textarea.short {
+        min-height: 92px;
+      }
+      .ack {
+        position: relative;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 16px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: var(--pearl);
+        cursor: pointer;
+        font-size: 0.96rem;
+        line-height: 1.5;
+      }
+      .ack input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .cbx {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border: 2px solid var(--garnet);
+        border-radius: 8px;
+        background: #fff;
+        position: relative;
+        margin-top: 1px;
+        transition: background 0.15s;
+      }
+      .cbx::after {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 2px;
+        width: 7px;
+        height: 13px;
+        border: solid #fff;
+        border-width: 0 3px 3px 0;
+        transform: rotate(45deg) scale(0);
+        transition: transform 0.15s;
+      }
+      .ack input:checked + .cbx {
+        background: var(--garnet);
+      }
+      .ack input:checked + .cbx::after {
+        transform: rotate(45deg) scale(1);
+      }
+      .ack input:focus-visible + .cbx {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .ack:has(input:checked) {
+        border-color: var(--garnet);
+        background: #f2f8f4;
+      }
+      .invalid .ack {
+        border-color: var(--error);
+      }
 
-/* THANK YOU */
-.thanks{display:none;text-align:center;padding:42px 12px 30px}
-.thanks.show{display:block}
-.tick{width:84px;height:84px;margin:0 auto 20px}
-.tick circle{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:240;stroke-dashoffset:240;animation:draw .7s .1s forwards}
-.tick path{fill:none;stroke:var(--garnet);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .7s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.thanks h2{font-size:2.2rem;color:var(--garnet)}
-.thanks p{color:var(--muted);margin-top:12px;max-width:34ch;margin-inline:auto}
-.thanks .box{margin:24px auto 0;max-width:340px;text-align:left;background:var(--pearl);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:.95rem}
-.thanks .box b{color:var(--garnet)}
-.thanks .box li{margin-top:6px;margin-left:18px}
+      /* VOICE */
+      .vhint {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin: -2px 0 12px;
+      }
+      .script {
+        background: var(--pearl);
+        border-left: 4px solid var(--gold);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        font-size: 1.02rem;
+        line-height: 1.6;
+      }
+      .script p + p {
+        margin-top: 8px;
+      }
+      .script b {
+        color: var(--garnet);
+      }
+      .voice {
+        border: 2px dashed var(--gold);
+        background: #fffcf5;
+        border-radius: 18px;
+        padding: 22px 14px;
+        text-align: center;
+      }
+      .voice[data-state="done"] {
+        border-style: solid;
+        border-color: var(--ok);
+        background: #f2f8f4;
+      }
+      .vtime {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--garnet);
+        font-size: 1.5rem;
+      }
+      .vtime small {
+        font-size: 0.9rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .vbar {
+        height: 5px;
+        background: var(--line);
+        border-radius: 9px;
+        margin: 12px auto 18px;
+        overflow: hidden;
+        max-width: 320px;
+      }
+      .vbar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--gold);
+        transition: width 0.25s linear;
+      }
+      .mic,
+      .redo {
+        font: inherit;
+        font-weight: 600;
+        border: 0;
+        border-radius: 999px;
+        min-height: 54px;
+        padding: 0 26px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .mic {
+        background: var(--garnet);
+        color: #fff;
+        font-size: 1.02rem;
+      }
+      .mic svg {
+        width: 22px;
+        height: 22px;
+      }
+      .voice[data-state="rec"] .mic {
+        background: var(--error);
+      }
+      .voice[data-state="rec"] .mic svg {
+        animation: pulse 1s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.25);
+          opacity: 0.7;
+        }
+      }
+      .voice[data-state="done"] .mic,
+      .voice[data-state="done"] .vbar {
+        display: none;
+      }
+      .voice audio {
+        display: none;
+        width: 100%;
+        margin-top: 12px;
+      }
+      .voice[data-state="done"] audio {
+        display: block;
+      }
+      .redo {
+        display: none;
+        background: transparent;
+        color: var(--garnet);
+        border: 1.5px solid var(--garnet);
+        margin-top: 14px;
+        min-height: 46px;
+      }
+      .voice[data-state="done"] .redo {
+        display: inline-flex;
+      }
 
-footer{text-align:center;color:var(--muted);font-size:.82rem;padding:0 20px 34px}
+      /* THANK YOU */
+      .thanks {
+        display: none;
+        text-align: center;
+        padding: 42px 12px 30px;
+      }
+      .thanks.show {
+        display: block;
+      }
+      .tick {
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 20px;
+      }
+      .tick circle {
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 3;
+        stroke-dasharray: 240;
+        stroke-dashoffset: 240;
+        animation: draw 0.7s 0.1s forwards;
+      }
+      .tick path {
+        fill: none;
+        stroke: var(--garnet);
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 60;
+        stroke-dashoffset: 60;
+        animation: draw 0.5s 0.7s forwards;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .thanks h2 {
+        font-size: 2.2rem;
+        color: var(--garnet);
+      }
+      .thanks p {
+        color: var(--muted);
+        margin-top: 12px;
+        max-width: 34ch;
+        margin-inline: auto;
+      }
+      .thanks .box {
+        margin: 24px auto 0;
+        max-width: 340px;
+        text-align: left;
+        background: var(--pearl);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 18px;
+        font-size: 0.95rem;
+      }
+      .thanks .box b {
+        color: var(--garnet);
+      }
+      .thanks .box li {
+        margin-top: 6px;
+        margin-left: 18px;
+      }
 
-@media(min-width:700px){
-  .hero{padding:32px 48px 80px}
-  .hero-in{max-width:900px;margin:0 auto;position:relative}
-  .hero h1{font-size:4rem;max-width:13ch}
-  .gem{right:0;top:30px;width:300px;height:260px}
-  .card{padding:36px 38px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick circle,.tick path{stroke-dashoffset:0}}
-</style>
-</head>
-<body>
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+        padding: 0 20px 34px;
+      }
 
-<header class="hero">
-  <div class="hero-in">
-    <!-- <div class="brand">Aurelia Jewels</div> -->
-    <div class="gem" aria-hidden="true">
-      <svg viewBox="0 0 200 170"><defs>
-        <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F4E4B5"/><stop offset="1" stop-color="#C9A24B"/></linearGradient>
-        <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E8D3A0"/><stop offset="1" stop-color="#9C7A2E"/></linearGradient></defs>
-        <polygon points="50,10 150,10 195,62 100,160 5,62" fill="url(#g1)"/>
-        <polygon points="5,62 195,62 100,160" fill="url(#g2)" opacity=".85"/>
-        <polygon points="50,10 75,62 100,10" fill="#fff" opacity=".35"/>
-        <polygon points="100,10 125,62 150,10" fill="#fff" opacity=".18"/>
-        <polygon points="75,62 100,160 125,62" fill="#fff" opacity=".22"/>
-        <path d="M5 62h190M50 10l25 52 25 98 25-98 25-52M75 62 5 62M125 62l70 0" stroke="#03654D" stroke-opacity=".35" fill="none"/>
-      </svg>
-    </div>
-    <h1>Sell the pieces people remember for life</h1>
-    <p class="lead">We are hiring Sales Associates for our jewellery showrooms. Apply in under 3 minutes.</p>
-    <div class="facts"><span>Full time</span><span>Showroom</span><span>Freshers welcome</span></div>
-    <a class="cta" href="#apply">Apply now</a>
-  </div>
-</header>
+      @media (min-width: 700px) {
+        .hero {
+          padding: 32px 48px 80px;
+        }
+        .hero-in {
+          max-width: 900px;
+          margin: 0 auto;
+          position: relative;
+        }
+        .hero h1 {
+          font-size: 4rem;
+          max-width: 13ch;
+        }
+        .gem {
+          right: 0;
+          top: 30px;
+          width: 300px;
+          height: 260px;
+        }
+        .card {
+          padding: 36px 38px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .tick circle,
+        .tick path {
+          stroke-dashoffset: 0;
+        }
+      }
+    </style>
 
-<section class="perks">
-  <h2>Why work with us</h2>
-  <ul>
-    <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><b>Fixed salary plus incentives</b><small>Your sales are rewarded every month.</small></div></li>
-    <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"/></svg></span><div><b>Paid product training</b><small>Learn gold, diamond and gemstone knowledge on the job.</small></div></li>
-    <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><div><b>Grow into a senior role</b><small>Top performers move up to showroom lead.</small></div></li>
-  </ul>
-</section>
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
 
-<main class="wrap" id="apply">
-  <div class="card">
+      fbq("init", "1393499905892502");
+      fbq("track", "PageView");
+    </script>
+    <!-- End Meta Pixel Code -->
+  </head>
+  <body>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=1393499905892502&ev=PageView&noscript=1"
+        alt=""
+      />
+    </noscript>
 
-    <form id="form" novalidate autocomplete="on">
-      <h2>Apply for Sales Associate</h2>
-      <p class="sub">Five quick questions, a short voice recording, then upload your resume.</p>
-      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
-
-      <fieldset>
-        <legend>About you</legend>
-        <div class="field" data-f="name">
-          <label class="q" for="name">Full name</label>
-          <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Priya Sharma">
-          <div class="err">Enter your full name.</div>
+    <header class="hero">
+      <div class="hero-in">
+        <!-- <div class="brand">Aurelia Jewels</div> -->
+        <div class="gem" aria-hidden="true">
+          <svg viewBox="0 0 200 170">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#F4E4B5" />
+                <stop offset="1" stop-color="#C9A24B" />
+              </linearGradient>
+              <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#E8D3A0" />
+                <stop offset="1" stop-color="#9C7A2E" />
+              </linearGradient>
+            </defs>
+            <polygon
+              points="50,10 150,10 195,62 100,160 5,62"
+              fill="url(#g1)"
+            />
+            <polygon
+              points="5,62 195,62 100,160"
+              fill="url(#g2)"
+              opacity=".85"
+            />
+            <polygon points="50,10 75,62 100,10" fill="#fff" opacity=".35" />
+            <polygon points="100,10 125,62 150,10" fill="#fff" opacity=".18" />
+            <polygon points="75,62 100,160 125,62" fill="#fff" opacity=".22" />
+            <path
+              d="M5 62h190M50 10l25 52 25 98 25-98 25-52M75 62 5 62M125 62l70 0"
+              stroke="#03654D"
+              stroke-opacity=".35"
+              fill="none"
+            />
+          </svg>
         </div>
-        <div class="field" data-f="phone">
-          <label class="q" for="phone">Mobile number</label>
-          <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10-digit number">
-          <div class="err">Enter a valid 10-digit mobile number.</div>
+        <h1>Sell the pieces people remember for life</h1>
+        <p class="lead">
+          We are hiring Sales Associates for our jewellery showrooms. Apply in
+          under 3 minutes.
+        </p>
+        <div class="facts">
+          <span>Full time</span><span>Showroom</span
+          ><span>Freshers welcome</span>
         </div>
-        <div class="field" data-f="email">
-          <label class="q" for="email">Email <span class="hint">(optional)</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
-          <div class="err">Enter a valid email address.</div>
-        </div>
-        <div class="field" data-f="city">
-          <label class="q" for="city">City you live in</label>
-          <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="e.g. Delhi">
-          <div class="err">Enter your city.</div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Quick questions</legend>
-
-        <div class="field" data-f="experience" role="radiogroup" aria-labelledby="q1">
-          <span class="q" id="q1">1. How much sales experience do you have?</span>
-          <div class="chips">
-            <input type="radio" name="experience" id="e0" value="Fresher"><label for="e0">Fresher</label>
-            <input type="radio" name="experience" id="e1" value="Under 1 year"><label for="e1">Under 1 year</label>
-            <input type="radio" name="experience" id="e2" value="1 to 3 years"><label for="e2">1 to 3 years</label>
-            <input type="radio" name="experience" id="e3" value="3+ years"><label for="e3">3+ years</label>
-          </div>
-          <div class="err">Pick one option.</div>
-        </div>
-
-        <div class="field" data-f="jewelleryExp" role="radiogroup" aria-labelledby="q2">
-          <span class="q" id="q2">2. Have you worked in a jewellery or luxury retail store?</span>
-          <div class="chips">
-            <input type="radio" name="jewelleryExp" id="j0" value="Yes, jewellery"><label for="j0">Yes, jewellery</label>
-            <input type="radio" name="jewelleryExp" id="j1" value="Yes, other luxury or retail"><label for="j1">Other luxury or retail</label>
-            <input type="radio" name="jewelleryExp" id="j2" value="No"><label for="j2">No</label>
-          </div>
-          <div class="err">Pick one option.</div>
-        </div>
-
-        <div class="field" data-f="joining" role="radiogroup" aria-labelledby="q4">
-          <span class="q" id="q4">3. When can you join?</span>
-          <div class="chips">
-            <input type="radio" name="joining" id="d0" value="Immediately"><label for="d0">Immediately</label>
-            <input type="radio" name="joining" id="d1" value="Within 15 days"><label for="d1">Within 15 days</label>
-            <input type="radio" name="joining" id="d2" value="Within 30 days"><label for="d2">Within 30 days</label>
-            <input type="radio" name="joining" id="d3" value="More than 30 days"><label for="d3">30+ days</label>
-          </div>
-          <div class="err">Pick one option.</div>
-        </div>
-
-        <div class="field" data-f="gold" role="radiogroup" aria-labelledby="qgold">
-          <span class="q" id="qgold">4. What percentage of pure gold is in a 14K gold ring?</span>
-          <div class="chips">
-            <input type="radio" name="gold" id="gold0" value="41.7%"><label for="gold0">41.7%</label>
-            <input type="radio" name="gold" id="gold1" value="58.3%"><label for="gold1">58.3%</label>
-            <input type="radio" name="gold" id="gold2" value="75%"><label for="gold2">75%</label>
-            <input type="radio" name="gold" id="gold3" value="91.6%"><label for="gold3">91.6%</label>
-          </div>
-          <div class="err">Pick one option.</div>
-        </div>
-
-        <div class="field" data-f="fourc" role="radiogroup" aria-labelledby="qfourc">
-          <span class="q" id="qfourc">5. What are the 4 Cs of diamond grading?</span>
-          <div class="chips stack">
-            <input type="radio" name="fourc" id="fourc0" value="Carat, Cut, Clarity, Cost"><label for="fourc0">Carat, Cut, Clarity, Cost</label>
-            <input type="radio" name="fourc" id="fourc1" value="Carat, Cut, Clarity, Color"><label for="fourc1">Carat, Cut, Clarity, Color</label>
-            <input type="radio" name="fourc" id="fourc2" value="Cut, Color, Certificate, Craftsmanship"><label for="fourc2">Cut, Color, Certificate, Craftsmanship</label>
-            <input type="radio" name="fourc" id="fourc3" value="Carat, Clarity, Color, Certification"><label for="fourc3">Carat, Clarity, Color, Certification</label>
-          </div>
-          <div class="err">Pick one option.</div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Voice recording</legend>
-        <div class="field" data-f="voice">
-          <span class="q" id="q5">6. Read this script aloud and record it</span>
-          <p class="vhint">Read the script below in a clear, friendly voice, as if you are speaking to a customer. Your name is filled in from above.</p>
-          <div class="script">
-            <p>Hi!</p>
-            <p>This is <b id="sname">[your name]</b> calling you from DD Diamonds.</p>
-            <p>You have shown some interest in buying jewellery.</p>
-            <p>May I please understand your requirements and tentative budget for the same.</p>
-            <p>.....</p>
-            <p>Thank you!</p>
-            <p>It was very nice talking to you. Hope to see you at the store soon.</p>
-          </div>
-          <div class="voice" id="voice" data-state="idle">
-            <div class="vtime"><span id="vt">0:00</span> <small>/ 2:00</small></div>
-            <div class="vbar" aria-hidden="true"><i id="vbar"></i></div>
-            <button type="button" class="mic" id="micBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
-              <span id="micTxt">Start recording</span>
-            </button>
-            <audio id="player" controls playsinline></audio>
-            <button type="button" class="redo" id="redoBtn">Record again</button>
-          </div>
-          <div class="err" id="voiceErr">You must record the script before submitting (at least 15 seconds).</div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Your resume</legend>
-        <div class="field" data-f="resume">
-          <input class="file-input" type="file" id="resume" name="resume" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-          <label class="drop" id="drop" for="resume">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
-            <strong id="dropTitle">Tap to upload your resume</strong>
-            <small id="dropSub">PDF, DOC or DOCX, up to 5 MB</small>
-          </label>
-          <div class="err" id="resumeErr">Upload your resume as a PDF, DOC or DOCX file under 5 MB.</div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Confirmation</legend>
-        <div class="field" data-f="ack">
-          <label class="ack" for="ack">
-            <input type="checkbox" id="ack" name="ack">
-            <span class="cbx" aria-hidden="true"></span>
-            <span>I acknowledge that this position requires on-site attendance at the <mark class="hl">Vivek Vihar, Delhi store</mark>, and I confirm my ability to commute to this location daily.</span>
-          </label>
-          <div class="err">Please tick this box to confirm before submitting.</div>
-        </div>
-      </fieldset>
-
-      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
-
-      <button class="submit" id="submitBtn" type="submit"><span class="spin"></span><span id="btnTxt">Submit application</span></button>
-      <div class="formerr" id="formErr" role="alert"></div>
-      <p class="note">Your details are only used for hiring.</p>
-    </form>
-
-    <div class="thanks" id="thanks" role="status" aria-live="polite" tabindex="-1">
-      <svg class="tick" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-24"/></svg>
-      <h2>Application received</h2>
-      <p id="thanksMsg">Thank you. Your resume has been submitted to our hiring team.</p>
-      <div class="box">
-        <b>What happens next</b>
-        <ul>
-          <li>Our hiring team reviews your application.</li>
-          <li>Shortlisted candidates get a call on the number you gave.</li>
-          <li>Keep your phone reachable in the next few days.</li>
-        </ul>
+        <a class="cta" href="#apply">Apply now</a>
       </div>
-    </div>
+    </header>
 
-  </div>
-</main>
+    <section class="perks">
+      <h2>Why work with us</h2>
+      <ul>
+        <li>
+          <span class="dot"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+              /></svg
+          ></span>
+          <div>
+            <b>Fixed salary plus incentives</b
+            ><small>Your sales are rewarded every month.</small>
+          </div>
+        </li>
+        <li>
+          <span class="dot"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 20v-6M6 20V10M18 20V4" /></svg
+          ></span>
+          <div>
+            <b>Paid product training</b
+            ><small
+              >Learn gold, diamond and gemstone knowledge on the job.</small
+            >
+          </div>
+        </li>
+        <li>
+          <span class="dot"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6" /></svg
+          ></span>
+          <div>
+            <b>Grow into a senior role</b
+            ><small>Top performers move up to showroom lead.</small>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-<footer>&copy; DD Diamonds <span id="yr"></span>. All rights reserved.</footer>
+    <main class="wrap" id="apply">
+      <div class="card">
+        <form id="form" novalidate autocomplete="on">
+          <h2>Apply for Sales Associate</h2>
+          <p class="sub">
+            Five quick questions, a short voice recording, then upload your
+            resume.
+          </p>
+          <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
-<script>
-/* ============ SETTINGS ============ */
-// Paste your Google Apps Script Web App URL below (steps are in the guide).
-// While it is empty, the page runs in demo mode: nothing is uploaded.
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwYAPCay0QzvtOL6xgD9RhsvbP6Grsh8O2FN_QcJCU3mH7-XvvUN-_sldnYHAqa4eZMlA/exec";
-const MAX_MB = 5;
-const MAX_SEC = 120, MIN_SEC = 15;   // voice note length limits (seconds)
-/* ================================== */
+          <fieldset>
+            <legend>About you</legend>
+            <div class="field" data-f="name">
+              <label class="q" for="name">Full name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                placeholder="e.g. Priya Sharma"
+              />
+              <div class="err">Enter your full name.</div>
+            </div>
+            <div class="field" data-f="phone">
+              <label class="q" for="phone">Mobile number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                maxlength="14"
+                placeholder="10-digit number"
+              />
+              <div class="err">Enter a valid 10-digit mobile number.</div>
+            </div>
+            <div class="field" data-f="email">
+              <label class="q" for="email"
+                >Email <span class="hint">(optional)</span></label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+              />
+              <div class="err">Enter a valid email address.</div>
+            </div>
+            <div class="field" data-f="city">
+              <label class="q" for="city">City you live in</label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                autocomplete="address-level2"
+                placeholder="e.g. Delhi"
+              />
+              <div class="err">Enter your city.</div>
+            </div>
+          </fieldset>
 
-const $ = s => document.querySelector(s);
-const form = $("#form"), bar = $("#bar");
-const fileEl = $("#resume"), drop = $("#drop");
-$("#yr").textContent = new Date().getFullYear();
+          <fieldset>
+            <legend>Quick questions</legend>
 
-const voice = {blob:null, secs:0, rec:null, stream:null, chunks:[], timer:null, t0:0};
-const radioNames = ["experience","jewelleryExp","joining","gold","fourc"];
-const checks = {
-  name:  () => $("#name").value.trim().length >= 2,
-  phone: () => /^[6-9]\d{9}$/.test($("#phone").value.replace(/\D/g,"").slice(-10)) && $("#phone").value.replace(/\D/g,"").length >= 10,
-  email: () => !$("#email").value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim()),
-  city:  () => $("#city").value.trim().length >= 2,
-  experience:   () => !!form.querySelector('input[name="experience"]:checked'),
-  jewelleryExp: () => !!form.querySelector('input[name="jewelleryExp"]:checked'),
-  joining:  () => !!form.querySelector('input[name="joining"]:checked'),
-  gold:     () => !!form.querySelector('input[name="gold"]:checked'),
-  fourc:    () => !!form.querySelector('input[name="fourc"]:checked'),
-  voice:    () => !!voice.blob && voice.secs >= MIN_SEC,
-  resume:   () => fileOk(),
-  ack:      () => $("#ack").checked
-};
+            <div
+              class="field"
+              data-f="experience"
+              role="radiogroup"
+              aria-labelledby="q1"
+            >
+              <span class="q" id="q1"
+                >1. How much sales experience do you have?</span
+              >
+              <div class="chips">
+                <input
+                  type="radio"
+                  name="experience"
+                  id="e0"
+                  value="Fresher"
+                /><label for="e0">Fresher</label>
+                <input
+                  type="radio"
+                  name="experience"
+                  id="e1"
+                  value="Under 1 year"
+                /><label for="e1">Under 1 year</label>
+                <input
+                  type="radio"
+                  name="experience"
+                  id="e2"
+                  value="1 to 3 years"
+                /><label for="e2">1 to 3 years</label>
+                <input
+                  type="radio"
+                  name="experience"
+                  id="e3"
+                  value="3+ years"
+                /><label for="e3">3+ years</label>
+              </div>
+              <div class="err">Pick one option.</div>
+            </div>
 
-function fileOk(){
-  const f = fileEl.files[0];
-  if(!f) return false;
-  const okType = /\.(pdf|doc|docx)$/i.test(f.name);
-  return okType && f.size <= MAX_MB*1024*1024;
-}
-function mark(key, ok){
-  const el = form.querySelector('[data-f="'+key+'"]');
-  if(el) el.classList.toggle("invalid", !ok);
-}
-function progress(){
-  const keys = ["name","phone","city","experience","jewelleryExp","joining","gold","fourc","voice","resume","ack"];
-  const done = keys.filter(k => checks[k]()).length;
-  bar.style.width = (done/keys.length*100)+"%";
-}
+            <div
+              class="field"
+              data-f="jewelleryExp"
+              role="radiogroup"
+              aria-labelledby="q2"
+            >
+              <span class="q" id="q2"
+                >2. Have you worked in a jewellery or luxury retail store?</span
+              >
+              <div class="chips">
+                <input
+                  type="radio"
+                  name="jewelleryExp"
+                  id="j0"
+                  value="Yes, jewellery"
+                /><label for="j0">Yes, jewellery</label>
+                <input
+                  type="radio"
+                  name="jewelleryExp"
+                  id="j1"
+                  value="Yes, other luxury or retail"
+                /><label for="j1">Other luxury or retail</label>
+                <input
+                  type="radio"
+                  name="jewelleryExp"
+                  id="j2"
+                  value="No"
+                /><label for="j2">No</label>
+              </div>
+              <div class="err">Pick one option.</div>
+            </div>
 
-// live feedback
-["name","phone","email","city"].forEach(id=>{
-  const el = $("#"+id);
-  el.addEventListener("input", ()=>{ if(el.closest(".invalid")) mark(id, checks[id]()); progress(); });
-  el.addEventListener("blur", ()=> { if(el.value) mark(id, checks[id]()); });
-});
-radioNames.forEach(n=>{
-  form.querySelectorAll('input[name="'+n+'"]').forEach(r=>r.addEventListener("change",()=>{mark(n,true);progress();}));
-});
-$("#ack").addEventListener("change", ()=>{ mark("ack", $("#ack").checked); progress(); });
+            <div
+              class="field"
+              data-f="joining"
+              role="radiogroup"
+              aria-labelledby="q4"
+            >
+              <span class="q" id="q4">3. When can you join?</span>
+              <div class="chips">
+                <input
+                  type="radio"
+                  name="joining"
+                  id="d0"
+                  value="Immediately"
+                /><label for="d0">Immediately</label>
+                <input
+                  type="radio"
+                  name="joining"
+                  id="d1"
+                  value="Within 15 days"
+                /><label for="d1">Within 15 days</label>
+                <input
+                  type="radio"
+                  name="joining"
+                  id="d2"
+                  value="Within 30 days"
+                /><label for="d2">Within 30 days</label>
+                <input
+                  type="radio"
+                  name="joining"
+                  id="d3"
+                  value="More than 30 days"
+                /><label for="d3">30+ days</label>
+              </div>
+              <div class="err">Pick one option.</div>
+            </div>
 
-// file handling
-function showFile(){
-  const f = fileEl.files[0];
-  if(f && fileOk()){
-    drop.classList.add("has");
-    $("#dropTitle").textContent = f.name;
-    $("#dropTitle").className = "fname";
-    $("#dropSub").textContent = (f.size/1024/1024).toFixed(2)+" MB. Tap to change.";
-    mark("resume", true);
-  } else {
-    drop.classList.remove("has");
-    $("#dropTitle").textContent = "Tap to upload your resume";
-    $("#dropTitle").className = "";
-    $("#dropSub").textContent = "PDF, DOC or DOCX, up to 5 MB";
-    if(f){ mark("resume", false); fileEl.value = ""; }
-  }
-  progress();
-}
-fileEl.addEventListener("change", showFile);
-["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("drag")}));
-["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("drag")}));
-drop.addEventListener("drop", e=>{
-  if(e.dataTransfer.files.length){ fileEl.files = e.dataTransfer.files; showFile(); }
-});
+            <div
+              class="field"
+              data-f="gold"
+              role="radiogroup"
+              aria-labelledby="qgold"
+            >
+              <span class="q" id="qgold"
+                >4. What percentage of pure gold is in a 14K gold ring?</span
+              >
+              <div class="chips">
+                <input
+                  type="radio"
+                  name="gold"
+                  id="gold0"
+                  value="41.7%"
+                /><label for="gold0">41.7%</label>
+                <input
+                  type="radio"
+                  name="gold"
+                  id="gold1"
+                  value="58.3%"
+                /><label for="gold1">58.3%</label>
+                <input type="radio" name="gold" id="gold2" value="75%" /><label
+                  for="gold2"
+                  >75%</label
+                >
+                <input
+                  type="radio"
+                  name="gold"
+                  id="gold3"
+                  value="91.6%"
+                /><label for="gold3">91.6%</label>
+              </div>
+              <div class="err">Pick one option.</div>
+            </div>
 
-function toBase64(file){
-  return new Promise((res,rej)=>{
-    const r = new FileReader();
-    r.onload = () => res(String(r.result).split(",")[1]);
-    r.onerror = () => rej(new Error("Could not read the file."));
-    r.readAsDataURL(file);
-  });
-}
-function showError(msg){
-  const e = $("#formErr"); e.textContent = msg; e.style.display = "block";
-}
+            <div
+              class="field"
+              data-f="fourc"
+              role="radiogroup"
+              aria-labelledby="qfourc"
+            >
+              <span class="q" id="qfourc"
+                >5. What are the 4 Cs of diamond grading?</span
+              >
+              <div class="chips stack">
+                <input
+                  type="radio"
+                  name="fourc"
+                  id="fourc0"
+                  value="Carat, Cut, Clarity, Cost"
+                /><label for="fourc0">Carat, Cut, Clarity, Cost</label>
+                <input
+                  type="radio"
+                  name="fourc"
+                  id="fourc1"
+                  value="Carat, Cut, Clarity, Color"
+                /><label for="fourc1">Carat, Cut, Clarity, Color</label>
+                <input
+                  type="radio"
+                  name="fourc"
+                  id="fourc2"
+                  value="Cut, Color, Certificate, Craftsmanship"
+                /><label for="fourc2"
+                  >Cut, Color, Certificate, Craftsmanship</label
+                >
+                <input
+                  type="radio"
+                  name="fourc"
+                  id="fourc3"
+                  value="Carat, Clarity, Color, Certification"
+                /><label for="fourc3"
+                  >Carat, Clarity, Color, Certification</label
+                >
+              </div>
+              <div class="err">Pick one option.</div>
+            </div>
+          </fieldset>
 
-// ---------- voice recording ----------
-const voiceBox = $("#voice");
-function setState(st){ voiceBox.dataset.state = st; $("#micTxt").textContent = st==="rec" ? "Stop recording" : "Start recording"; }
-function voiceErr(msg){
-  const f = form.querySelector('[data-f="voice"]');
-  if(msg){ $("#voiceErr").textContent = msg; f.classList.add("invalid"); } else { f.classList.remove("invalid"); }
-}
-function fmt(t){ t = Math.floor(t); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); }
-function pickMime(){
-  if(!window.MediaRecorder) return null;
-  const list = ["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"];
-  for(const m of list){ if(MediaRecorder.isTypeSupported(m)) return m; }
-  return "";
-}
-function tick(){
-  const s = (Date.now()-voice.t0)/1000;
-  $("#vt").textContent = fmt(s);
-  $("#vbar").style.width = Math.min(100, s/MAX_SEC*100)+"%";
-  if(s >= MAX_SEC) stopRec();
-}
-async function startRec(){
-  voiceErr("");
-  if(!navigator.mediaDevices || !window.MediaRecorder){
-    voiceErr("Voice recording is not supported in this browser. Please open this page in Chrome or Safari.");
-    return;
-  }
-  try{
-    voice.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}});
-  }catch(e){
-    voiceErr("Microphone access is blocked. Allow the microphone in your browser settings and try again.");
-    return;
-  }
-  const mime = pickMime();
-  const opts = {audioBitsPerSecond:32000};
-  if(mime) opts.mimeType = mime;
-  voice.rec = new MediaRecorder(voice.stream, opts);
-  voice.chunks = [];
-  voice.rec.ondataavailable = ev => { if(ev.data && ev.data.size) voice.chunks.push(ev.data); };
-  voice.rec.onstop = finishRec;
-  voice.rec.start(1000);
-  voice.t0 = Date.now();
-  $("#vt").textContent = "0:00"; $("#vbar").style.width = "0";
-  setState("rec");
-  voice.timer = setInterval(tick, 250);
-}
-function stopRec(){
-  clearInterval(voice.timer);
-  if(voice.rec && voice.rec.state !== "inactive") voice.rec.stop();
-}
-function finishRec(){
-  const secs = Math.min(MAX_SEC, (Date.now()-voice.t0)/1000);
-  if(voice.stream) voice.stream.getTracks().forEach(t=>t.stop());
-  const type = (voice.rec.mimeType || "audio/webm");
-  const blob = new Blob(voice.chunks, {type});
-  if(secs < MIN_SEC || !blob.size){
-    voice.blob = null; voice.secs = 0; setState("idle");
-    $("#vt").textContent = "0:00"; $("#vbar").style.width = "0";
-    voiceErr("That was too short. Please record at least "+MIN_SEC+" seconds.");
-    progress(); return;
-  }
-  voice.blob = blob; voice.secs = Math.round(secs);
-  $("#player").src = URL.createObjectURL(blob);
-  setState("done"); voiceErr(""); progress();
-}
-$("#micBtn").addEventListener("click", ()=>{ voiceBox.dataset.state === "rec" ? stopRec() : startRec(); });
-$("#redoBtn").addEventListener("click", ()=>{
-  const pl = $("#player"); if(pl.src) URL.revokeObjectURL(pl.src);
-  pl.removeAttribute("src"); pl.load();
-  voice.blob = null; voice.secs = 0;
-  $("#vt").textContent = "0:00"; $("#vbar").style.width = "0";
-  setState("idle"); progress();
-});
-function syncName(){ $("#sname").textContent = $("#name").value.trim() || "[your name]"; }
-$("#name").addEventListener("input", syncName);
-function audioExt(type){
-  if(/mp4|aac|m4a/.test(type)) return "m4a";
-  if(/ogg/.test(type)) return "ogg";
-  return "webm";
-}
+          <fieldset>
+            <legend>Voice recording</legend>
+            <div class="field" data-f="voice">
+              <span class="q" id="q5"
+                >6. Read this script aloud and record it</span
+              >
+              <p class="vhint">
+                Read the script below in a clear, friendly voice, as if you are
+                speaking to a customer. Your name is filled in from above.
+              </p>
+              <div class="script">
+                <p>Hi!</p>
+                <p>
+                  This is <b id="sname">[your name]</b> calling you from DD
+                  Diamonds.
+                </p>
+                <p>You have shown some interest in buying jewellery.</p>
+                <p>
+                  May I please understand your requirements and tentative budget
+                  for the same.
+                </p>
+                <p>.....</p>
+                <p>Thank you!</p>
+                <p>
+                  It was very nice talking to you. Hope to see you at the store
+                  soon.
+                </p>
+              </div>
+              <div class="voice" id="voice" data-state="idle">
+                <div class="vtime">
+                  <span id="vt">0:00</span> <small>/ 2:00</small>
+                </div>
+                <div class="vbar" aria-hidden="true"><i id="vbar"></i></div>
+                <button type="button" class="mic" id="micBtn">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="2" width="6" height="12" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
+                  </svg>
+                  <span id="micTxt">Start recording</span>
+                </button>
+                <audio id="player" controls playsinline></audio>
+                <button type="button" class="redo" id="redoBtn">
+                  Record again
+                </button>
+              </div>
+              <div class="err" id="voiceErr">
+                You must record the script before submitting (at least 15
+                seconds).
+              </div>
+            </div>
+          </fieldset>
 
-form.addEventListener("submit", async e=>{
-  e.preventDefault();
-  $("#formErr").style.display = "none";
-  if($("#website").value) return; // bot trap
+          <fieldset>
+            <legend>Your resume</legend>
+            <div class="field" data-f="resume">
+              <input
+                class="file-input"
+                type="file"
+                id="resume"
+                name="resume"
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              />
+              <label class="drop" id="drop" for="resume">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
+                </svg>
+                <strong id="dropTitle">Tap to upload your resume</strong>
+                <small id="dropSub">PDF, DOC or DOCX, up to 5 MB</small>
+              </label>
+              <div class="err" id="resumeErr">
+                Upload your resume as a PDF, DOC or DOCX file under 5 MB.
+              </div>
+            </div>
+          </fieldset>
 
-  let firstBad = null;
-  Object.keys(checks).forEach(k=>{
-    const ok = checks[k]();
-    mark(k, ok);
-    if(!ok && !firstBad) firstBad = k;
-  });
-  if(firstBad){
-    form.querySelector('[data-f="'+firstBad+'"]').scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
+          <fieldset>
+            <legend>Confirmation</legend>
+            <div class="field" data-f="ack">
+              <label class="ack" for="ack">
+                <input type="checkbox" id="ack" name="ack" />
+                <span class="cbx" aria-hidden="true"></span>
+                <span
+                  >I acknowledge that this position requires on-site attendance
+                  at the <mark class="hl">Vivek Vihar, Delhi store</mark>, and I
+                  confirm my ability to commute to this location daily.</span
+                >
+              </label>
+              <div class="err">
+                Please tick this box to confirm before submitting.
+              </div>
+            </div>
+          </fieldset>
 
-  const btn = $("#submitBtn");
-  btn.disabled = true; btn.classList.add("loading"); $("#btnTxt").textContent = "Submitting...";
+          <div class="hp" aria-hidden="true">
+            <label
+              >Leave this empty<input
+                type="text"
+                id="website"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+            /></label>
+          </div>
 
-  try{
-    const f = fileEl.files[0];
-    const payload = {
-      name: $("#name").value.trim(),
-      phone: $("#phone").value.replace(/\D/g,"").slice(-10),
-      email: $("#email").value.trim(),
-      city: $("#city").value.trim(),
-      experience: form.querySelector('input[name="experience"]:checked').value,
-      jewelleryExp: form.querySelector('input[name="jewelleryExp"]:checked').value,
-      joining: form.querySelector('input[name="joining"]:checked').value,
-      fileName: f.name,
-      mimeType: f.type || "application/octet-stream",
-      fileData: await toBase64(f),
-      audioData: await toBase64(voice.blob),
-      audioMime: voice.blob.type.split(";")[0],
-      audioExt: audioExt(voice.blob.type),
-      audioSecs: voice.secs,
-      goldPurity: form.querySelector('input[name="gold"]:checked').value,
-      fourCs: form.querySelector('input[name="fourc"]:checked').value,
-      onsiteAck: $("#ack").checked
-    };
+          <button class="submit" id="submitBtn" type="submit">
+            <span class="spin"></span
+            ><span id="btnTxt">Submit application</span>
+          </button>
+          <div class="formerr" id="formErr" role="alert"></div>
+          <p class="note">Your details are only used for hiring.</p>
+        </form>
 
-    if(SCRIPT_URL){
-      // no-cors: the request still reaches Apps Script, we just cannot read the reply.
-      // text/plain avoids a CORS preflight, which Apps Script does not support.
-      await fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
-    } else {
-      await new Promise(r=>setTimeout(r,1200)); // demo mode
-    }
+        <div
+          class="thanks"
+          id="thanks"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+        >
+          <svg class="tick" viewBox="0 0 84 84" aria-hidden="true">
+            <circle cx="42" cy="42" r="38" />
+            <path d="M26 43l11 11 21-24" />
+          </svg>
+          <h2>Application received</h2>
+          <p id="thanksMsg">
+            Thank you. Your resume has been submitted to our hiring team.
+          </p>
+          <div class="box">
+            <b>What happens next</b>
+            <ul>
+              <li>Our hiring team reviews your application.</li>
+              <li>Shortlisted candidates get a call on the number you gave.</li>
+              <li>Keep your phone reachable in the next few days.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
 
-    const first = payload.name.split(" ")[0];
-    $("#thanksMsg").textContent = "Thank you, "+first+". Your resume has been submitted to our hiring team.";
-    form.style.display = "none";
-    const t = $("#thanks"); t.classList.add("show");
-    t.scrollIntoView({behavior:"smooth",block:"start"}); t.focus({preventScroll:true});
-  }catch(err){
-    showError("Your application could not be sent. Check your internet and try again.");
-    btn.disabled = false; btn.classList.remove("loading"); $("#btnTxt").textContent = "Submit application";
-  }
-});
-</script>
-</body>
+    <footer>
+      &copy; DD Diamonds <span id="yr"></span>. All rights reserved.
+    </footer>
+
+    <script>
+      /* ============ SETTINGS ============ */
+      // Paste your Google Apps Script Web App URL below (steps are in the guide).
+      // While it is empty, the page runs in demo mode: nothing is uploaded.
+      const SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbwYAPCay0QzvtOL6xgD9RhsvbP6Grsh8O2FN_QcJCU3mH7-XvvUN-_sldnYHAqa4eZMlA/exec";
+      const MAX_MB = 5;
+      const MAX_SEC = 120,
+        MIN_SEC = 15; // voice note length limits (seconds)
+      /* ================================== */
+
+      const $ = (s) => document.querySelector(s);
+      const form = $("#form"),
+        bar = $("#bar");
+      const fileEl = $("#resume"),
+        drop = $("#drop");
+      $("#yr").textContent = new Date().getFullYear();
+
+      const voice = {
+        blob: null,
+        secs: 0,
+        rec: null,
+        stream: null,
+        chunks: [],
+        timer: null,
+        t0: 0,
+      };
+      const radioNames = [
+        "experience",
+        "jewelleryExp",
+        "joining",
+        "gold",
+        "fourc",
+      ];
+      const checks = {
+        name: () => $("#name").value.trim().length >= 2,
+        phone: () =>
+          /^[6-9]\d{9}$/.test(
+            $("#phone").value.replace(/\D/g, "").slice(-10),
+          ) && $("#phone").value.replace(/\D/g, "").length >= 10,
+        email: () =>
+          !$("#email").value.trim() ||
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim()),
+        city: () => $("#city").value.trim().length >= 2,
+        experience: () =>
+          !!form.querySelector('input[name="experience"]:checked'),
+        jewelleryExp: () =>
+          !!form.querySelector('input[name="jewelleryExp"]:checked'),
+        joining: () => !!form.querySelector('input[name="joining"]:checked'),
+        gold: () => !!form.querySelector('input[name="gold"]:checked'),
+        fourc: () => !!form.querySelector('input[name="fourc"]:checked'),
+        voice: () => !!voice.blob && voice.secs >= MIN_SEC,
+        resume: () => fileOk(),
+        ack: () => $("#ack").checked,
+      };
+
+      function fileOk() {
+        const f = fileEl.files[0];
+        if (!f) return false;
+        const okType = /\.(pdf|doc|docx)$/i.test(f.name);
+        return okType && f.size <= MAX_MB * 1024 * 1024;
+      }
+      function mark(key, ok) {
+        const el = form.querySelector('[data-f="' + key + '"]');
+        if (el) el.classList.toggle("invalid", !ok);
+      }
+      function progress() {
+        const keys = [
+          "name",
+          "phone",
+          "city",
+          "experience",
+          "jewelleryExp",
+          "joining",
+          "gold",
+          "fourc",
+          "voice",
+          "resume",
+          "ack",
+        ];
+        const done = keys.filter((k) => checks[k]()).length;
+        bar.style.width = (done / keys.length) * 100 + "%";
+      }
+
+      // live feedback
+      ["name", "phone", "email", "city"].forEach((id) => {
+        const el = $("#" + id);
+        el.addEventListener("input", () => {
+          if (el.closest(".invalid")) mark(id, checks[id]());
+          progress();
+        });
+        el.addEventListener("blur", () => {
+          if (el.value) mark(id, checks[id]());
+        });
+      });
+      radioNames.forEach((n) => {
+        form.querySelectorAll('input[name="' + n + '"]').forEach((r) =>
+          r.addEventListener("change", () => {
+            mark(n, true);
+            progress();
+          }),
+        );
+      });
+      $("#ack").addEventListener("change", () => {
+        mark("ack", $("#ack").checked);
+        progress();
+      });
+
+      // file handling
+      function showFile() {
+        const f = fileEl.files[0];
+        if (f && fileOk()) {
+          drop.classList.add("has");
+          $("#dropTitle").textContent = f.name;
+          $("#dropTitle").className = "fname";
+          $("#dropSub").textContent =
+            (f.size / 1024 / 1024).toFixed(2) + " MB. Tap to change.";
+          mark("resume", true);
+        } else {
+          drop.classList.remove("has");
+          $("#dropTitle").textContent = "Tap to upload your resume";
+          $("#dropTitle").className = "";
+          $("#dropSub").textContent = "PDF, DOC or DOCX, up to 5 MB";
+          if (f) {
+            mark("resume", false);
+            fileEl.value = "";
+          }
+        }
+        progress();
+      }
+      fileEl.addEventListener("change", showFile);
+      ["dragenter", "dragover"].forEach((ev) =>
+        drop.addEventListener(ev, (e) => {
+          e.preventDefault();
+          drop.classList.add("drag");
+        }),
+      );
+      ["dragleave", "drop"].forEach((ev) =>
+        drop.addEventListener(ev, (e) => {
+          e.preventDefault();
+          drop.classList.remove("drag");
+        }),
+      );
+      drop.addEventListener("drop", (e) => {
+        if (e.dataTransfer.files.length) {
+          fileEl.files = e.dataTransfer.files;
+          showFile();
+        }
+      });
+
+      function toBase64(file) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result).split(",")[1]);
+          r.onerror = () => rej(new Error("Could not read the file."));
+          r.readAsDataURL(file);
+        });
+      }
+      function showError(msg) {
+        const e = $("#formErr");
+        e.textContent = msg;
+        e.style.display = "block";
+      }
+
+      // ---------- voice recording ----------
+      const voiceBox = $("#voice");
+      function setState(st) {
+        voiceBox.dataset.state = st;
+        $("#micTxt").textContent =
+          st === "rec" ? "Stop recording" : "Start recording";
+      }
+      function voiceErr(msg) {
+        const f = form.querySelector('[data-f="voice"]');
+        if (msg) {
+          $("#voiceErr").textContent = msg;
+          f.classList.add("invalid");
+        } else {
+          f.classList.remove("invalid");
+        }
+      }
+      function fmt(t) {
+        t = Math.floor(t);
+        return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+      }
+      function pickMime() {
+        if (!window.MediaRecorder) return null;
+        const list = [
+          "audio/mp4",
+          "audio/webm;codecs=opus",
+          "audio/webm",
+          "audio/ogg;codecs=opus",
+        ];
+        for (const m of list) {
+          if (MediaRecorder.isTypeSupported(m)) return m;
+        }
+        return "";
+      }
+      function tick() {
+        const s = (Date.now() - voice.t0) / 1000;
+        $("#vt").textContent = fmt(s);
+        $("#vbar").style.width = Math.min(100, (s / MAX_SEC) * 100) + "%";
+        if (s >= MAX_SEC) stopRec();
+      }
+      async function startRec() {
+        voiceErr("");
+        if (!navigator.mediaDevices || !window.MediaRecorder) {
+          voiceErr(
+            "Voice recording is not supported in this browser. Please open this page in Chrome or Safari.",
+          );
+          return;
+        }
+        try {
+          voice.stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true },
+          });
+        } catch (e) {
+          voiceErr(
+            "Microphone access is blocked. Allow the microphone in your browser settings and try again.",
+          );
+          return;
+        }
+        const mime = pickMime();
+        const opts = { audioBitsPerSecond: 32000 };
+        if (mime) opts.mimeType = mime;
+        voice.rec = new MediaRecorder(voice.stream, opts);
+        voice.chunks = [];
+        voice.rec.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size) voice.chunks.push(ev.data);
+        };
+        voice.rec.onstop = finishRec;
+        voice.rec.start(1000);
+        voice.t0 = Date.now();
+        $("#vt").textContent = "0:00";
+        $("#vbar").style.width = "0";
+        setState("rec");
+        voice.timer = setInterval(tick, 250);
+      }
+      function stopRec() {
+        clearInterval(voice.timer);
+        if (voice.rec && voice.rec.state !== "inactive") voice.rec.stop();
+      }
+      function finishRec() {
+        const secs = Math.min(MAX_SEC, (Date.now() - voice.t0) / 1000);
+        if (voice.stream) voice.stream.getTracks().forEach((t) => t.stop());
+        const type = voice.rec.mimeType || "audio/webm";
+        const blob = new Blob(voice.chunks, { type });
+        if (secs < MIN_SEC || !blob.size) {
+          voice.blob = null;
+          voice.secs = 0;
+          setState("idle");
+          $("#vt").textContent = "0:00";
+          $("#vbar").style.width = "0";
+          voiceErr(
+            "That was too short. Please record at least " +
+              MIN_SEC +
+              " seconds.",
+          );
+          progress();
+          return;
+        }
+        voice.blob = blob;
+        voice.secs = Math.round(secs);
+        $("#player").src = URL.createObjectURL(blob);
+        setState("done");
+        voiceErr("");
+        progress();
+      }
+      $("#micBtn").addEventListener("click", () => {
+        voiceBox.dataset.state === "rec" ? stopRec() : startRec();
+      });
+      $("#redoBtn").addEventListener("click", () => {
+        const pl = $("#player");
+        if (pl.src) URL.revokeObjectURL(pl.src);
+        pl.removeAttribute("src");
+        pl.load();
+        voice.blob = null;
+        voice.secs = 0;
+        $("#vt").textContent = "0:00";
+        $("#vbar").style.width = "0";
+        setState("idle");
+        progress();
+      });
+      function syncName() {
+        $("#sname").textContent = $("#name").value.trim() || "[your name]";
+      }
+      $("#name").addEventListener("input", syncName);
+      function audioExt(type) {
+        if (/mp4|aac|m4a/.test(type)) return "m4a";
+        if (/ogg/.test(type)) return "ogg";
+        return "webm";
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        $("#formErr").style.display = "none";
+        if ($("#website").value) return; // bot trap
+
+        let firstBad = null;
+        Object.keys(checks).forEach((k) => {
+          const ok = checks[k]();
+          mark(k, ok);
+          if (!ok && !firstBad) firstBad = k;
+        });
+        if (firstBad) {
+          form
+            .querySelector('[data-f="' + firstBad + '"]')
+            .scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        const btn = $("#submitBtn");
+        btn.disabled = true;
+        btn.classList.add("loading");
+        $("#btnTxt").textContent = "Submitting...";
+
+        try {
+          const f = fileEl.files[0];
+          const payload = {
+            name: $("#name").value.trim(),
+            phone: $("#phone").value.replace(/\D/g, "").slice(-10),
+            email: $("#email").value.trim(),
+            city: $("#city").value.trim(),
+            experience: form.querySelector('input[name="experience"]:checked')
+              .value,
+            jewelleryExp: form.querySelector(
+              'input[name="jewelleryExp"]:checked',
+            ).value,
+            joining: form.querySelector('input[name="joining"]:checked').value,
+            fileName: f.name,
+            mimeType: f.type || "application/octet-stream",
+            fileData: await toBase64(f),
+            audioData: await toBase64(voice.blob),
+            audioMime: voice.blob.type.split(";")[0],
+            audioExt: audioExt(voice.blob.type),
+            audioSecs: voice.secs,
+            goldPurity: form.querySelector('input[name="gold"]:checked').value,
+            fourCs: form.querySelector('input[name="fourc"]:checked').value,
+            onsiteAck: $("#ack").checked,
+          };
+
+          if (SCRIPT_URL) {
+            // no-cors: the request still reaches Apps Script, we just cannot read the reply.
+            // text/plain avoids a CORS preflight, which Apps Script does not support.
+            await fetch(SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload),
+            });
+          } else {
+            await new Promise((r) => setTimeout(r, 1200)); // demo mode
+          }
+          // Meta Pixel conversion tracking
+          if (typeof window.fbq === "function") {
+            window.fbq("track", "Lead");
+          }
+
+          const first = payload.name.split(" ")[0];
+          $("#thanksMsg").textContent =
+            "Thank you, " +
+            first +
+            ". Your resume has been submitted to our hiring team.";
+          form.style.display = "none";
+          const t = $("#thanks");
+          t.classList.add("show");
+          t.scrollIntoView({ behavior: "smooth", block: "start" });
+          t.focus({ preventScroll: true });
+        } catch (err) {
+          showError(
+            "Your application could not be sent. Check your internet and try again.",
+          );
+          btn.disabled = false;
+          btn.classList.remove("loading");
+          $("#btnTxt").textContent = "Submit application";
+        }
+      });
+    </script>
+  </body>
 </html>
